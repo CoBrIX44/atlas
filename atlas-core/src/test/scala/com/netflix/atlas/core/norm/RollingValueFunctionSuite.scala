@@ -68,4 +68,16 @@ class RollingValueFunctionSuite extends FunSuite {
     assertEquals(listVF.update(4, 1.0), List(4L -> 1.0))
     assertEquals(listVF.update(4, 2.0), List(4L -> 3.0))
   }
+
+  test("late value after close") {
+    val listVF = new ListValueFunction
+    val f = new RollingValueFunction(1L, Math.addNaN, listVF)
+    listVF.f = f
+    assertEquals(listVF.update(2, 100.0), List(2L -> 100.0))
+    f.close()
+    listVF.result()
+    assertEquals(listVF.update(3, 1.0), List(3L -> 1.0))
+    // Uses the same entry as 1 and 3, should not include the values from before the close
+    assertEquals(listVF.update(2, 1.0), List(2L -> 1.0))
+  }
 }
