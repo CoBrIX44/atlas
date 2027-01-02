@@ -251,7 +251,6 @@ object CaseClassDeserializerSuite {
 
     override def deserialize(p: JsonParser, ctxt: DeserializationContext): java.lang.Long = {
       val v = p.getLongValue
-      p.nextToken()
       java.lang.Long.valueOf(v + 1)
     }
   }

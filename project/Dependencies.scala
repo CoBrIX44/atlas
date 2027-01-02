@@ -6,14 +6,14 @@ object Dependencies {
   object Versions {
     val pekko       = "1.7.1"
     val pekkoHttpV  = "1.4.2"
-    val iep         = "6.0.9"
-    val jackson     = "3.2.4"
+    val iep         = "6.0.11"
+    val jackson     = "3.3.1"
     val log4j       = "2.26.1"
-    val otel        = "1.67.0"
+    val otel        = "1.69.1"
     val scala       = "2.13.18"
     val slf4j       = "2.0.20"
-    val spectator   = "1.10.11"
-    val spring      = "7.0.10"
+    val spectator   = "1.10.13"
+    val spring      = "7.1.1"
 
     val crossScala  = Seq(scala, "3.9.0")
   }
@@ -41,7 +41,7 @@ object Dependencies {
   val jacksonMapper     = "tools.jackson.core" % "jackson-databind" % jackson
   val jacksonScala      = "tools.jackson.module" %% "jackson-module-scala" % jackson
   val jacksonSmile      = "tools.jackson.dataformat" % "jackson-dataformat-smile" % jackson
-  val javaWebSocket     = "org.java-websocket" % "Java-WebSocket" % "1.6.0"
+  val javaWebSocket     = "org.java-websocket" % "Java-WebSocket" % "1.6.1"
   val jol               = "org.openjdk.jol" % "jol-core" % "0.17"
   val jsr305            = "com.google.code.findbugs" % "jsr305" % "3.0.2"
   val log4jApi          = "org.apache.logging.log4j" % "log4j-api" % log4j
@@ -50,18 +50,18 @@ object Dependencies {
   val log4jJul          = "org.apache.logging.log4j" % "log4j-jul" % log4j
   val log4jSlf4j        = "org.apache.logging.log4j" % "log4j-slf4j2-impl" % log4j
   val lsp4j             = "org.eclipse.lsp4j" % "org.eclipse.lsp4j" % "1.0.0"
-  val munit             = "org.scalameta" %% "munit" % "1.3.6"
+  val munit             = "org.scalameta" %% "munit" % "1.3.7"
   val otelSdk           = "io.opentelemetry" % "opentelemetry-sdk" % otel
   val otelSdkTest       = "io.opentelemetry" % "opentelemetry-sdk-testing" % otel
-  val postgres          = "org.postgresql" % "postgresql" % "42.7.14"
-  val postgresEmbedded  = "io.zonky.test" % "embedded-postgres" % "2.2.2"
-  val roaringBitmap     = "org.roaringbitmap" % "RoaringBitmap" % "1.6.25"
+  val postgres          = "org.postgresql" % "postgresql" % "42.7.15"
+  val postgresEmbedded  = "io.zonky.test" % "embedded-postgres" % "2.2.3"
+  val roaringBitmap     = "org.roaringbitmap" % "RoaringBitmap" % "2.0.0"
   val scalaCompat       = "org.scala-lang.modules" %% "scala-collection-compat" % "2.14.0"
   val scalaCompatJdk8   = "org.scala-lang.modules" %% "scala-java8-compat" % "1.0.2"
   val scalaCompiler     = "org.scala-lang" % "scala-compiler"
   val scalaLibrary      = "org.scala-lang" % "scala-library"
   val scalaLibraryAll   = "org.scala-lang" % "scala-library-all"
-  val scalaLogging      = "com.typesafe.scala-logging" %% "scala-logging" % "3.9.6"
+  val scalaLogging      = "com.typesafe.scala-logging" %% "scala-logging" % "4.0.0"
   val slf4jApi          = "org.slf4j" % "slf4j-api" % slf4j
   val slf4jLog4j        = "org.slf4j" % "slf4j-log4j12" % slf4j
   val slf4jSimple       = "org.slf4j" % "slf4j-simple" % slf4j
@@ -71,8 +71,8 @@ object Dependencies {
   val spectatorLog4j    = "com.netflix.spectator" % "spectator-ext-log4j2" % spectator
   val spectatorM2       = "com.netflix.spectator" % "spectator-reg-metrics2" % spectator
   val springContext     = "org.springframework" % "spring-context" % spring
-  val typesafeConfig    = "com.typesafe" % "config" % "1.4.9"
-  val zstdJni           = "com.github.luben" % "zstd-jni" % "1.6.0-2"
+  val typesafeConfig    = "com.typesafe" % "config" % "1.4.10"
+  val zstdJni           = "com.github.luben" % "zstd-jni" % "1.6.0-3"
 }
 
 // format: on
