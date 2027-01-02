@@ -6,14 +6,14 @@ object Dependencies {
   object Versions {
     val pekko       = "1.7.1"
     val pekkoHttpV  = "1.4.2"
-    val iep         = "6.0.9"
-    val jackson     = "3.2.4"
+    val iep         = "6.0.11"
+    val jackson     = "3.3.1"
     val log4j       = "2.26.1"
     val otel        = "1.69.1"
     val scala       = "2.13.18"
     val slf4j       = "2.0.20"
     val spectator   = "1.10.13"
-    val spring      = "7.0.10"
+    val spring      = "7.1.1"
 
     val crossScala  = Seq(scala, "3.9.0")
   }
