@@ -148,7 +148,7 @@ class SubscribeApi(
         (baos, seq) => baos -> BinaryMessage(LwcMessages.encodeBatch(seq, baos)),
         _ => None
       )
-      .watchTermination() { (_, f) =>
+      .watchTermination { (_, f) =>
         f.onComplete {
           case Success(_) =>
             logger.debug(s"lost client for ${streamMeta.streamId}")
@@ -225,7 +225,7 @@ class SubscribeApi(
 
     Source
       .fromPublisher(pub)
-      .watchTermination() { (mat, f) =>
+      .watchTermination { (mat, f) =>
         f.onComplete(_ => killSwitch.shutdown())
         mat
       }

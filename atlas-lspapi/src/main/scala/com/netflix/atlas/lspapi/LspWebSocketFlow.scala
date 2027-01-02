@@ -20,7 +20,7 @@ import org.apache.pekko.http.scaladsl.model.ws.BinaryMessage
 import org.apache.pekko.http.scaladsl.model.ws.Message
 import org.apache.pekko.http.scaladsl.model.ws.TextMessage
 import org.apache.pekko.stream.Materializer
-import org.apache.pekko.stream.OverflowStrategy
+import org.apache.pekko.stream.QueueOfferResult
 import org.apache.pekko.stream.scaladsl.Flow
 import org.apache.pekko.stream.scaladsl.Sink
 import org.apache.pekko.stream.scaladsl.Source
@@ -68,12 +68,20 @@ object LspWebSocketFlow {
 
     // Outgoing: source queue that the server writes to
     val (queue, outgoing) = Source
-      .queue[TextMessage](64, OverflowStrategy.fail)
+      .queue[TextMessage](64)
       .preMaterialize()
 
     val outgoingConsumer: MessageConsumer = { msg =>
       val json = jsonHandler.serialize(msg)
-      queue.offer(TextMessage.Strict(json))
+      // The bounded queue drops the new message when it is full, fail the stream instead
+      // so the client does not silently miss a message
+      queue.offer(TextMessage.Strict(json)) match {
+        case QueueOfferResult.Enqueued => // ok
+        case QueueOfferResult.Dropped  =>
+          queue.fail(new IllegalStateException("outgoing LSP queue is full"))
+        case QueueOfferResult.Failure(t)  => queue.fail(t)
+        case QueueOfferResult.QueueClosed => // stream is already complete
+      }
     }
 
     // Wire up LSP4j endpoints
@@ -119,7 +127,7 @@ object LspWebSocketFlow {
 
     Flow
       .fromSinkAndSourceCoupled(incoming, outgoing)
-      .watchTermination() { (_, done) =>
+      .watchTermination { (_, done) =>
         done.foreach { _ =>
           server.shutdown()
           server.exit()

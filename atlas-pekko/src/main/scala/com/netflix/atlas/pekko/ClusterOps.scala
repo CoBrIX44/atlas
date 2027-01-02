@@ -149,7 +149,7 @@ object ClusterOps extends StrictLogging {
           import OpportunisticEC.*
           RestartFlow
             .withBackoff(RestartSettings(100.millis, 1.second, 0.0)) { () =>
-              context.client(m).watchTermination() { (_, f) =>
+              context.client(m).watchTermination { (_, f) =>
                 f.onComplete {
                   case Success(_) => logger.trace(s"shutdown stream for $m")
                   case Failure(t) => logger.warn(s"restarting failed stream for $m", t)
@@ -342,7 +342,7 @@ object ClusterOps extends StrictLogging {
           import OpportunisticEC.*
           RestartFlow
             .withBackoff(RestartSettings(100.millis, 1.second, 0.0)) { () =>
-              context.client(m).watchTermination() { (_, f) =>
+              context.client(m).watchTermination { (_, f) =>
                 f.onComplete {
                   case Success(_) => logger.trace(s"shutdown stream for $m")
                   case Failure(t) => logger.warn(s"restarting failed stream for $m", t)
